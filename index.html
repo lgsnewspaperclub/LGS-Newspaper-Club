@@ -121,14 +121,17 @@ select.btn{background:var(--bg);appearance:none;padding-right:14px}
 .card:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .card p{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px}
 .card .foot{border-top:1px solid #000;padding-top:12px}
+.search{margin-bottom:16px}
+.search input{width:100%;background:transparent;border:2px solid #000;border-radius:0;padding:13px 16px;font:600 14px 'Inter',sans-serif;color:#000;transition:background .25s,box-shadow .3s var(--ease)}
+.search input::placeholder{color:rgba(0,0,0,.6)}
+.search input:focus{outline:none;background:rgba(255,255,255,.25);box-shadow:5px 5px 0 #000}
+.grid.still .card{animation:none;opacity:1;transform:none}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding-top:16px;border-top:2px solid #000}
+.share span{font:700 12px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
+.share .btn{text-decoration:none;display:inline-block}
 .empty{grid-column:1/-1;text-align:center;padding:50px 0;font-size:18px}
 
 /* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--line);margin-top:60px}
-.stats div{padding:26px 12px;text-align:center;border-right:2px solid var(--line)}
-.stats div:last-child{border:0}
-.stats strong{display:block;font:700 clamp(34px,5vw,60px)/1 'Oswald',sans-serif}
-.stats span{font:700 11px 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase}
 
 /* Text sections */
 .prose{max-width:680px;margin:0 auto;font-size:clamp(17px,1.7vw,19px);line-height:1.75}
@@ -201,9 +204,9 @@ nav a::after{bottom:3px}
 .btn{padding:11px 14px}
 select.btn{width:100%;font-size:16px;padding:12px 14px}
 .grid{gap:18px}
+.search input{font-size:16px}
+.share .btn{flex:1;text-align:center}
 .card{padding:14px}
-.stats{margin-top:40px}
-.stats div{padding:20px 8px}
 .prose p:first-child::first-letter{font-size:3.4em}
 .modal{padding:0;align-items:flex-end}
 .sheet{max-height:94vh;border-width:3px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%)}
@@ -215,7 +218,7 @@ footer{flex-direction:column;text-align:center;margin-top:50px}
 #top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:44px;height:44px}
 }
 
-@media(max-width:820px){.sub{flex-wrap:wrap}.sub .tag{order:3;width:100%;flex-basis:100%}.lead{grid-template-columns:1fr}.lead .pic{border-right:0;border-bottom:3px solid #000;min-height:220px}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:2px solid #000}.hide-s{display:none}}
+@media(max-width:820px){.sub{flex-wrap:wrap}.sub .tag{order:3;width:100%;flex-basis:100%}.lead{grid-template-columns:1fr}.lead .pic{border-right:0;border-bottom:3px solid #000;min-height:220px}.hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.card,.logos img,.title h1 span,.tag{opacity:1;transform:none}.rule{transform:none}}
 </style>
 </head>
@@ -252,11 +255,10 @@ footer{flex-direction:column;text-align:center;margin-top:50px}
         <select id="sort-select" class="btn" aria-label="Sort articles"><option value="newest">Newest to Oldest</option><option value="oldest">Oldest to Newest</option></select>
       </div>
     </div>
+    <div class="search"><input id="search" type="search" placeholder="Search stories by title, topic or author" aria-label="Search stories" autocomplete="off"></div>
     <p class="count sans" id="count" aria-live="polite"></p>
     <div id="articles-grid" class="grid"></div>
   </section>
-
-  <div class="stats" id="stats"></div>
 
   <section id="lgs-history" class="sec">
     <div class="center" style="margin-bottom:26px"><span class="chip">Our Heritage &amp; Legacy</span><h2 class="head" style="font-size:clamp(28px,4vw,44px);margin-top:14px">A Brief History of LGS</h2></div>
@@ -294,10 +296,16 @@ footer{flex-direction:column;text-align:center;margin-top:50px}
     </div>
     <div class="thumbs" id="thumbs" hidden></div>
     <div class="body" id="modal-content"></div>
+    <div class="share"><span>Share</span>
+      <a class="btn" id="sh-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <button class="btn" id="sh-copy">Copy link</button>
+      <button class="btn" id="sh-native" hidden>More…</button>
+    </div>
     <div style="text-align:right;border-top:2px solid #000;margin-top:22px;padding-top:18px"><button class="btn inv" id="x2">Close Article</button></div>
   </div>
 </div>
 
+<script src="articles.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -305,32 +313,15 @@ const fmt = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {wee
 const fallback = (t, d) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#a6a6a6" stroke="#000" stroke-width="6"/><text x="50%" y="45%" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="16">${t}</text><text x="50%" y="58%" text-anchor="middle" font-family="sans-serif" font-size="12">${d || ''}</text></svg>`);
 const guard = img => img.addEventListener('error', function f(){ img.removeEventListener('error', f); const [a, b] = (img.dataset.fb || 'LGS NEWSPAPER CLUB|[IMAGE PREVIEW]').split('|'); img.src = fallback(a, b); });
 
-// Article data is unchanged; each date is now one ISO string and the display text is generated from it.
-const A = (id, title, category, iso, author, images, summary, content) => ({id, title, category, iso, author: author || 'LGS Newspaper Club', images, summary, content});
-const articles = [
-A(18,"NEXUS III: A LEGACY THAT EXCEEDED EVERY EXPECTATION","Events","2026-11-20",0,["article18.jpg"],"LGS Nexus III 2026","LGS Nexus III 2026"),
-A(16,"LGS PREMIER CAMPUS DEBUTS IT'S FIRST EVENT: TAMBOLA 4.0","Campus","2025-11-21",0,["article16.jpg"],"LGS Premier Campus debuted its first major social event, Tambola 4.0, bringing together students and faculty for an unforgettable evening.","LGS Premier Campus debuted its first event, Tambola 4.0, on September 20th, 2025. The event brought high energy, music, and excitement as students gathered to participate in the campus tradition."),
-A(17,"LGS COMES ALIVE WITH POETRY: STUDENTS HOST URDU MUSHAIRA","Campus","2025-11-20",0,["article17.jpg"],"LGS Premier Campus students hold a vibrant Urdu Mushaira celebration showcasing student literary expression and classical poetry.","In spite of Urdu Week, LGS Premier Campus students came together to host a traditional Urdu Mushaira. The event featured expressive poetry recitations, literary discussions, and artistic performances by the A Level students."),
-A(15,"LGS DEBATE MOOT COURT: YOUNG LEGAL MINDS COMPETE IN TODAY'S TERRIFIC MOOT COMPETITION","Campus","2025-12-12",0,["article15.jpg"],"Young legal minds at LGS Premier Campus showcase their advocacy and argumentative prowess in today's terrific moot court competition.","In a high-powered display of legal acumen and sharp debate skills, students at LGS Premier Campus participated in the LGS Debate Moot Court competition. Participants presented complex arguments, engaged in rigorous cross-examinations, and demonstrated exceptional critical thinking in front of judges and peers alike."),
-A(8,"AT LEAST 67 PALESTINIAN CHILDREN KILLED IN GAZA SINCE 'CEASEFIRE' BEGAN: UN","World News","2025-11-22",0,["article8.jpg"],"AT LEAST 67 PALESTINIAN CHILDREN KILLED IN GAZA SINCE 'CEASEFIRE' BEGAN: UNICEF says baby girl among several children killed this week as Israel carried out a wave of bombings despite truce.","AT LEAST 67 PALESTINIAN CHILDREN KILLED IN GAZA SINCE 'CEASEFIRE' BEGAN: UNICEF says baby girl among several children killed this week as Israel carried out a wave of bombings despite truce."),
-A(9,"A DISPUTE AROSE AMONG THE STUDENTS DUE TO A \"CONFIDENTIAL- REASON\" WHERE AS EXPECTED MORE PEOPLE WERE ENJOYING THE 'SHOW' RATHER THAN COOLING THE SITUATION DOWN","Campus","2025-11-22",0,["article9.jpg"],"A dispute arose among the students due to a \"confidential- reason\" where as expected more people were enjoying the 'show' rather than cooling the situation down","A dispute arose among the students due to a \"confidential- reason\" where as expected more people were enjoying the 'show' rather than cooling the situation down"),
-A(10,"SPORTS FIESTA: CRICKET TOURNAMENT STOPPED DUE TO A DISPUTE BETWEEN THE TEAMS","Sports","2025-12-15",0,["article10.jpg"],"Sports Fiesta: Cricket tournament stopped due to a dispute between the teams","Sports Fiesta: Cricket tournament stopped due to a dispute between the teams"),
-A(11,"BONFIRE 2K26","Events","2026-02-01",0,["article11.jpg"],"Bonfire 2k26 celebration at LGS Premier Campus.","Bonfire 2k26 celebration at LGS Premier Campus."),
-A(12,"LGS PREMIER CAMPUS: WELCOME 2025","Events","2025-12-23",0,["article12.jpg"],"LGS Premier Campus: Welcome 2025","LGS Premier Campus: Welcome 2025"),
-A(13,"SPORTS FIESTA: TEAM A2 TAKES THE WIN AGAINST TEAM AS IN PENALTY SHOOTOUTS IN THE FOOTBALL REMATCH.","Sports","2025-12-18",0,["article13.jpg"],"Sports Fiesta: Team A2 takes the win against Team AS in penalty shootouts in the football rematch.","Sports Fiesta: Team A2 takes the win against Team AS in penalty shootouts in the football rematch."),
-A(1,"PAKISTAN'S 27TH AMENDMENT: A TURNING POINT IN CONSTITUTIONAL LAW","World News","2025-12-14","Ayan Ibrahim",["article1_1.jpg","article1_2.jpg","article1_3.jpg","article1_4.jpg"],"An in-depth legal analysis examining the far-reaching political and judicial implications of Pakistan's 27th Constitutional Amendment.","The 27th Constitutional Amendment represents a significant shift in Pakistan's constitutional and judicial landscape. In this comprehensive review, the LGS Newspaper Club examines the statutory changes, judicial reform debates, and governance implications brought about by the new legislation."),
-A(2,"CHAMPIONS AT LAST: KESTRELS TAKE THE TOP FLIGHT","Sports","2025-12-11",0,["article2.jpg"],"The Kestrels deliver a historic victory in a thrilling football championship finale on campus.","In an explosive final match that kept spectators on the edge of their seats, the Kestrels claimed victory after weeks of high-intensity tournament play. Their tactical discipline, quick defensive transitions, and decisive striking secured their place as champions."),
-A(3,"SUDAN HAVE BEEN DEVASTATED BY A CIVIL WAR WITH OVER 150,000 CIVILIANS KILLED AND 25 MILLION SUFFERING FROM FAMINE AND MALNUTRITION.","World News","2025-12-04",0,["article3.jpg"],"A human rights perspective on the ongoing humanitarian crisis, civil conflict, and acute food shortages in Sudan.","Over 150,000 lives have been lost and more than 25 million people are suffering from severe malnutrition as civil war continues to ravage Sudan. The report highlights international relief efforts and human rights appeals."),
-A(4,"TABLE TENNIS TOURNAMENT: AJMAL KHAN WINS THE FINAL AGAINST A COMPETITIVE MATCH WITH SHAYAN AMIN","Sports","2025-11-30",0,["article4.jpg"],"Ajmal Khan emerges victorious in a high-stakes table tennis final following an intense rally battle against Shayan Amin.","The campus table tennis finals showcased world-class speed and precision. Ajmal Khan secured the championship trophy after a thrilling multi-set duel against Shayan Amin."),
-A(5,"ARE TENSIONS RISING AGAIN BETWEEN KABUL AND ISLAMABAD?","World News","2025-11-28","Hoorain Zahra",["article5_1.jpg","article5_2.jpg","article5_3.jpg","article5_4.jpg"],"An analytical study by Hoorain Zahra exploring regional geopolitical dynamics and border diplomacy between Afghanistan and Pakistan.","Written by Hoorain Zahra, this report explores diplomatic developments, border security concerns, and trade negotiations between Islamabad and Kabul, offering critical context on South Asian geopolitics."),
-A(6,"AIR FILLED WITH JOY ON EUPHORIA CONCERT #MANNU & ABDUL HANAN","Events","2025-11-21",0,["article6.jpg"],"Live performances by Mannu and Abdul Hanan create an unforgettable musical evening at the Euphoria Concert.","The annual Euphoria Concert brought electrifying performances to campus. Featuring headliners Mannu and Abdul Hanan, students gathered for an evening of live music, art, and celebration."),
-A(7,"STUDENT COUNCIL ELECTIONS 2025: THE POSTERS ARE GONE, BUT THE TALK REMAINS","Campus","2025-11-20",0,["article7.jpg"],"A reflection on candidate speeches, student voter turnout, and campaign discussions following the 2025 Student Council elections.","With the campaigns officially wrapped up and voting closed, students reflect on candidate debates, media campaign posters, and political proposals that defined this year's Student Council elections."),
-A(14,"HALLWAYS FINALLY FEEL ALIVE AS LGS PREMIER CAMPUS UPDATES IT's INTERIOR:","Campus","2026-02-11",0,["article14_1.jpg","article14_2.jpg","article14_3.jpg","article14_4.jpg","article14_5.jpg","article14_6.jpg"],"Hallways finally feel alive as LGS Premier Campus updates its interior entirely.","Hallways finally feel alive as LGS Premier Campus updates its interior entirely.")
-];
-articles.forEach(a => a.date = fmt(a.iso));
-const byDate = (a, b) => b.iso.localeCompare(a.iso) || b.id - a.id;
+// Prepare articles from articles.js
+articles.forEach(a => {
+  a.id = String(a.id || a.images[0].replace(/\.[^.]+$/, ''));
+  a.author = a.author || 'LGS Newspaper Club';
+  a.iso = a.date; a.date = fmt(a.iso);
+});
+const byDate = (a, b) => b.iso.localeCompare(a.iso) || b.id.localeCompare(a.id);
 const cats = ['All', 'Sports', 'Events', 'World News', 'Campus'];
-let cat = 'All', order = 'newest', cur = null, idx = 0, lastFocus = null;
+let q = '', cat = 'All', order = 'newest', cur = null, idx = 0, lastFocus = null;
 
 // Masthead letter reveal
 $('mast-title').innerHTML = [...'LGS NEWSPAPER CLUB'].map((c, i) => c === ' ' ? ' ' : `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
@@ -357,10 +348,13 @@ function renderLead() {
 
 // Filters + grid
 $('filters').innerHTML = cats.map(c => `<button class="btn${c === 'All' ? ' active' : ''}" data-cat="${c}" id="filter-${c.replace(' ', '-')}">${c}</button>`).join('');
-function renderArticles() {
+function renderArticles(still) {
+  $('articles-grid').classList.toggle('still', !!still);
   let list = cat === 'All' ? [...articles] : articles.filter(a => a.category === cat);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length) list = list.filter(a => { const t = [a.title, a.summary, a.content, a.author, a.category].join(' ').toLowerCase(); return words.every(w => t.includes(w)); });
   list.sort((a, b) => order === 'newest' ? byDate(a, b) : -byDate(a, b));
-  $('count').textContent = `Showing ${list.length} ${list.length === 1 ? 'story' : 'stories'}${cat === 'All' ? '' : ' in ' + cat}`;
+  $('count').textContent = `${words.length ? 'Found' : 'Showing'} ${list.length} ${list.length === 1 ? 'story' : 'stories'}${cat === 'All' ? '' : ' in ' + cat}${words.length ? ' for \u201c' + q + '\u201d' : ''}`;
   $('articles-grid').innerHTML = list.length ? list.map((a, i) => `
   <article class="card" tabindex="0" data-open="${a.id}" style="--n:${Math.min(i, 9)}">
     <div><div class="pic"><img loading="lazy" src="${esc(a.images[0])}" alt="${esc(a.title)}" width="400" height="300" data-fb="LGS NEWSPAPER CLUB|[IMAGE PREVIEW]">
@@ -368,24 +362,20 @@ function renderArticles() {
       <div class="row" style="margin-top:12px"><span class="chip">${esc(a.category)}</span><span>${a.date}</span></div>
       <h3 class="head">${esc(a.title)}</h3><p>${esc(a.summary)}</p></div>
     <div class="foot row"><span>View More</span><span class="more"><i>→</i></span></div>
-  </article>`).join('') : '<p class="empty">No stories here yet.</p>';
+  </article>`).join('') : `<p class="empty">${words.length ? 'No stories match your search. Try a different word.' : 'No stories here yet.'}</p>`;
   $('articles-grid').querySelectorAll('img').forEach(guard);
 }
 document.addEventListener('click', e => {
-  const o = e.target.closest('[data-open]'); if (o) return openModal(+o.dataset.open);
+  const o = e.target.closest('[data-open]'); if (o) return openModal(o.dataset.open);
   const c = e.target.closest('[data-cat]');
   if (c) { cat = c.dataset.cat; document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b === c)); renderArticles(); }
 });
 $('articles-grid').addEventListener('keydown', e => {
   const c = e.target.closest('.card');
-  if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(+c.dataset.open); }
+  if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(c.dataset.open); }
 });
+$('search').oninput = e => { q = e.target.value.trim(); renderArticles(true); };
 $('sort-select').onchange = e => { order = e.target.value; renderArticles(); };
-
-// Stats (counted from the data above)
-const photos = articles.reduce((n, a) => n + a.images.length, 0);
-const stats = [[articles.length, 'Stories published'], [photos, 'Photos'], [cats.length - 1, 'Sections'], [2025, 'Established']];
-$('stats').innerHTML = stats.map(([n, l]) => `<div><strong data-to="${n}">0</strong><span>${l}</span></div>`).join('');
 
 // Modal
 function showImage() {
@@ -400,13 +390,26 @@ function showImage() {
   }
 }
 function step(d) { if (cur && cur.images.length > 1) { idx = (idx + d + cur.images.length) % cur.images.length; showImage(); } }
+const shareUrl = a => location.href.split('#')[0] + '#article-' + encodeURIComponent(a.id);
+function setShare(a) {
+  $('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(a.title + '\n' + shareUrl(a));
+  $('sh-copy').textContent = 'Copy link';
+  $('sh-native').hidden = !navigator.share;
+}
+$('sh-copy').onclick = async () => {
+  if (!cur) return;
+  try { await navigator.clipboard.writeText(shareUrl(cur)); $('sh-copy').textContent = 'Copied!'; }
+  catch (e) { prompt('Copy this link:', shareUrl(cur)); }
+  setTimeout(() => { if (cur) $('sh-copy').textContent = 'Copy link'; }, 2000);
+};
+$('sh-native').onclick = () => { if (cur) navigator.share({title: cur.title, url: shareUrl(cur)}).catch(() => {}); };
 function openModal(id) {
-  const a = articles.find(x => x.id === id); if (!a) return;
+  const a = articles.find(x => x.id === String(id)); if (!a) return;
   cur = a; idx = 0; lastFocus = document.activeElement;
   $('modal-title').textContent = a.title; $('modal-category').textContent = a.category;
   $('modal-date').textContent = a.date; $('modal-author').textContent = 'BY ' + a.author;
-  $('modal-content').innerHTML = `<p>${esc(a.content)}</p>`;
-  showImage();
+  $('modal-content').innerHTML = `<p>${esc(a.content).split(/\n\s*\n/).join('</p><p>')}</p>`;
+  showImage(); setShare(a);
   $('article-modal').classList.add('open'); $('article-modal').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   history.replaceState(null, '', '#article-' + id);
@@ -428,7 +431,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') step(-1);
   else if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'Tab') {
-    const f = [...$('article-modal').querySelectorAll('button:not([hidden]),[tabindex="0"]')].filter(b => b.offsetParent);
+    const f = [...$('article-modal').querySelectorAll('button:not([hidden]),a[href],[tabindex="0"]')].filter(b => b.offsetParent);
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -448,16 +451,8 @@ addEventListener('scroll', () => {
 }, {passive: true});
 $('top').onclick = () => scrollTo({top: 0});
 
-// Count-up when the stats strip scrolls into view
-document.querySelectorAll('[data-to]').forEach(el => new IntersectionObserver((en, ob) => en.forEach(x => {
-  if (!x.isIntersecting) return; ob.disconnect();
-  const to = +el.dataset.to, t0 = performance.now();
-  const tick = t => { const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-}), {threshold: .6}).observe(el));
-
 renderLead(); renderArticles();
-const m = location.hash.match(/^#article-(\d+)$/); if (m) openModal(+m[1]);
+const m = location.hash.match(/^#article-(.+)$/); if (m) openModal(decodeURIComponent(m[1]));
 </script>
 </body>
 </html>
