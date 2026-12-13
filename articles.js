@@ -1,0 +1,178 @@
+// =====================================================
+//  ARTICLES  -  add new stories here
+// =====================================================
+//  To add an article, copy the block from "{" to "}," and paste it
+//  just under the line "const articles = [" below.
+//  (Or use add-article.html, which writes the block for you.)
+//
+//  category must be exactly: Sports, Events, World News or Campus
+//  date is written as YYYY-MM-DD   (example: 2026-12-20)
+//  Text goes between the backtick marks ` ` . Quotes and apostrophes are fine.
+//  In content, leave a blank line to start a new paragraph.
+//  The order of articles does not matter - the site sorts by date.
+// =====================================================
+
+const articles = [
+  {
+    title: `NEXUS III: A LEGACY THAT EXCEEDED EVERY EXPECTATION`,
+    category: `Events`,
+    date: `2026-11-20`,
+    author: `LGS Newspaper Club`,
+    images: [`article18.jpg`],
+    summary: `LGS Nexus III 2026`,
+    content: `LGS Nexus III 2026`,
+  },
+  {
+    title: `LGS PREMIER CAMPUS DEBUTS IT'S FIRST EVENT: TAMBOLA 4.0`,
+    category: `Campus`,
+    date: `2025-11-21`,
+    author: `LGS Newspaper Club`,
+    images: [`article16.jpg`],
+    summary: `LGS Premier Campus debuted its first major social event, Tambola 4.0, bringing together students and faculty for an unforgettable evening.`,
+    content: `LGS Premier Campus debuted its first event, Tambola 4.0, on September 20th, 2025. The event brought high energy, music, and excitement as students gathered to participate in the campus tradition.`,
+  },
+  {
+    title: `LGS COMES ALIVE WITH POETRY: STUDENTS HOST URDU MUSHAIRA`,
+    category: `Campus`,
+    date: `2025-11-20`,
+    author: `LGS Newspaper Club`,
+    images: [`article17.jpg`],
+    summary: `LGS Premier Campus students hold a vibrant Urdu Mushaira celebration showcasing student literary expression and classical poetry.`,
+    content: `In spite of Urdu Week, LGS Premier Campus students came together to host a traditional Urdu Mushaira. The event featured expressive poetry recitations, literary discussions, and artistic performances by the A Level students.`,
+  },
+  {
+    title: `LGS DEBATE MOOT COURT: YOUNG LEGAL MINDS COMPETE IN TODAY'S TERRIFIC MOOT COMPETITION`,
+    category: `Campus`,
+    date: `2025-12-12`,
+    author: `LGS Newspaper Club`,
+    images: [`article15.jpg`],
+    summary: `Young legal minds at LGS Premier Campus showcase their advocacy and argumentative prowess in today's terrific moot court competition.`,
+    content: `In a high-powered display of legal acumen and sharp debate skills, students at LGS Premier Campus participated in the LGS Debate Moot Court competition. Participants presented complex arguments, engaged in rigorous cross-examinations, and demonstrated exceptional critical thinking in front of judges and peers alike.`,
+  },
+  {
+    title: `AT LEAST 67 PALESTINIAN CHILDREN KILLED IN GAZA SINCE 'CEASEFIRE' BEGAN: UN`,
+    category: `World News`,
+    date: `2025-11-22`,
+    author: `LGS Newspaper Club`,
+    images: [`article8.jpg`],
+    summary: `AT LEAST 67 PALESTINIAN CHILDREN KILLED IN GAZA SINCE 'CEASEFIRE' BEGAN: UNICEF says baby girl among several children killed this week as Israel carried out a wave of bombings despite truce.`,
+    content: `AT LEAST 67 PALESTINIAN CHILDREN KILLED IN GAZA SINCE 'CEASEFIRE' BEGAN: UNICEF says baby girl among several children killed this week as Israel carried out a wave of bombings despite truce.`,
+  },
+  {
+    title: `A DISPUTE AROSE AMONG THE STUDENTS DUE TO A "CONFIDENTIAL- REASON" WHERE AS EXPECTED MORE PEOPLE WERE ENJOYING THE 'SHOW' RATHER THAN COOLING THE SITUATION DOWN`,
+    category: `Campus`,
+    date: `2025-11-22`,
+    author: `LGS Newspaper Club`,
+    images: [`article9.jpg`],
+    summary: `A dispute arose among the students due to a "confidential- reason" where as expected more people were enjoying the 'show' rather than cooling the situation down`,
+    content: `A dispute arose among the students due to a "confidential- reason" where as expected more people were enjoying the 'show' rather than cooling the situation down`,
+  },
+  {
+    title: `SPORTS FIESTA: CRICKET TOURNAMENT STOPPED DUE TO A DISPUTE BETWEEN THE TEAMS`,
+    category: `Sports`,
+    date: `2025-12-15`,
+    author: `LGS Newspaper Club`,
+    images: [`article10.jpg`],
+    summary: `Sports Fiesta: Cricket tournament stopped due to a dispute between the teams`,
+    content: `Sports Fiesta: Cricket tournament stopped due to a dispute between the teams`,
+  },
+  {
+    title: `BONFIRE 2K26`,
+    category: `Events`,
+    date: `2026-02-01`,
+    author: `LGS Newspaper Club`,
+    images: [`article11.jpg`],
+    summary: `Bonfire 2k26 celebration at LGS Premier Campus.`,
+    content: `Bonfire 2k26 celebration at LGS Premier Campus.`,
+  },
+  {
+    title: `LGS PREMIER CAMPUS: WELCOME 2025`,
+    category: `Events`,
+    date: `2025-12-23`,
+    author: `LGS Newspaper Club`,
+    images: [`article12.jpg`],
+    summary: `LGS Premier Campus: Welcome 2025`,
+    content: `LGS Premier Campus: Welcome 2025`,
+  },
+  {
+    title: `SPORTS FIESTA: TEAM A2 TAKES THE WIN AGAINST TEAM AS IN PENALTY SHOOTOUTS IN THE FOOTBALL REMATCH.`,
+    category: `Sports`,
+    date: `2025-12-18`,
+    author: `LGS Newspaper Club`,
+    images: [`article13.jpg`],
+    summary: `Sports Fiesta: Team A2 takes the win against Team AS in penalty shootouts in the football rematch.`,
+    content: `Sports Fiesta: Team A2 takes the win against Team AS in penalty shootouts in the football rematch.`,
+  },
+  {
+    title: `PAKISTAN'S 27TH AMENDMENT: A TURNING POINT IN CONSTITUTIONAL LAW`,
+    category: `World News`,
+    date: `2025-12-14`,
+    author: `Ayan Ibrahim`,
+    images: [`article1_1.jpg`, `article1_2.jpg`, `article1_3.jpg`, `article1_4.jpg`],
+    summary: `An in-depth legal analysis examining the far-reaching political and judicial implications of Pakistan's 27th Constitutional Amendment.`,
+    content: `The 27th Constitutional Amendment represents a significant shift in Pakistan's constitutional and judicial landscape. In this comprehensive review, the LGS Newspaper Club examines the statutory changes, judicial reform debates, and governance implications brought about by the new legislation.`,
+  },
+  {
+    title: `CHAMPIONS AT LAST: KESTRELS TAKE THE TOP FLIGHT`,
+    category: `Sports`,
+    date: `2025-12-11`,
+    author: `LGS Newspaper Club`,
+    images: [`article2.jpg`],
+    summary: `The Kestrels deliver a historic victory in a thrilling football championship finale on campus.`,
+    content: `In an explosive final match that kept spectators on the edge of their seats, the Kestrels claimed victory after weeks of high-intensity tournament play. Their tactical discipline, quick defensive transitions, and decisive striking secured their place as champions.`,
+  },
+  {
+    title: `SUDAN HAVE BEEN DEVASTATED BY A CIVIL WAR WITH OVER 150,000 CIVILIANS KILLED AND 25 MILLION SUFFERING FROM FAMINE AND MALNUTRITION.`,
+    category: `World News`,
+    date: `2025-12-04`,
+    author: `LGS Newspaper Club`,
+    images: [`article3.jpg`],
+    summary: `A human rights perspective on the ongoing humanitarian crisis, civil conflict, and acute food shortages in Sudan.`,
+    content: `Over 150,000 lives have been lost and more than 25 million people are suffering from severe malnutrition as civil war continues to ravage Sudan. The report highlights international relief efforts and human rights appeals.`,
+  },
+  {
+    title: `TABLE TENNIS TOURNAMENT: AJMAL KHAN WINS THE FINAL AGAINST A COMPETITIVE MATCH WITH SHAYAN AMIN`,
+    category: `Sports`,
+    date: `2025-11-30`,
+    author: `LGS Newspaper Club`,
+    images: [`article4.jpg`],
+    summary: `Ajmal Khan emerges victorious in a high-stakes table tennis final following an intense rally battle against Shayan Amin.`,
+    content: `The campus table tennis finals showcased world-class speed and precision. Ajmal Khan secured the championship trophy after a thrilling multi-set duel against Shayan Amin.`,
+  },
+  {
+    title: `ARE TENSIONS RISING AGAIN BETWEEN KABUL AND ISLAMABAD?`,
+    category: `World News`,
+    date: `2025-11-28`,
+    author: `Hoorain Zahra`,
+    images: [`article5_1.jpg`, `article5_2.jpg`, `article5_3.jpg`, `article5_4.jpg`],
+    summary: `An analytical study by Hoorain Zahra exploring regional geopolitical dynamics and border diplomacy between Afghanistan and Pakistan.`,
+    content: `Written by Hoorain Zahra, this report explores diplomatic developments, border security concerns, and trade negotiations between Islamabad and Kabul, offering critical context on South Asian geopolitics.`,
+  },
+  {
+    title: `AIR FILLED WITH JOY ON EUPHORIA CONCERT #MANNU & ABDUL HANAN`,
+    category: `Events`,
+    date: `2025-11-21`,
+    author: `LGS Newspaper Club`,
+    images: [`article6.jpg`],
+    summary: `Live performances by Mannu and Abdul Hanan create an unforgettable musical evening at the Euphoria Concert.`,
+    content: `The annual Euphoria Concert brought electrifying performances to campus. Featuring headliners Mannu and Abdul Hanan, students gathered for an evening of live music, art, and celebration.`,
+  },
+  {
+    title: `STUDENT COUNCIL ELECTIONS 2025: THE POSTERS ARE GONE, BUT THE TALK REMAINS`,
+    category: `Campus`,
+    date: `2025-11-20`,
+    author: `LGS Newspaper Club`,
+    images: [`article7.jpg`],
+    summary: `A reflection on candidate speeches, student voter turnout, and campaign discussions following the 2025 Student Council elections.`,
+    content: `With the campaigns officially wrapped up and voting closed, students reflect on candidate debates, media campaign posters, and political proposals that defined this year's Student Council elections.`,
+  },
+  {
+    title: `HALLWAYS FINALLY FEEL ALIVE AS LGS PREMIER CAMPUS UPDATES IT's INTERIOR:`,
+    category: `Campus`,
+    date: `2026-02-11`,
+    author: `LGS Newspaper Club`,
+    images: [`article14_1.jpg`, `article14_2.jpg`, `article14_3.jpg`, `article14_4.jpg`, `article14_5.jpg`, `article14_6.jpg`],
+    summary: `Hallways finally feel alive as LGS Premier Campus updates its interior entirely.`,
+    content: `Hallways finally feel alive as LGS Premier Campus updates its interior entirely.`,
+  },
+];
